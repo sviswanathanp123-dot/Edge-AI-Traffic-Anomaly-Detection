@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-*
+data/uploads/*
+data/snapshots/*
+data/benchmarks/
+data/mqtt_outbox.jsonl
+models/*.pt
+models/*.onnx
+config/config.json
+!**/.gitkeep
