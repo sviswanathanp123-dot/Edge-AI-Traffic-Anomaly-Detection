@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1394 210" font-family="Segoe UI,Arial,sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1d4e89"/></marker></defs>
+<rect width="1394" height="210" fill="#f6f9fd"/>
+<text x="697.0" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f2742">Edge-AI Traffic Anomaly Detection - processing pipeline (all local)</text>
+<rect x="20" y="60" width="150" height="70" rx="10" fill="#e1ecfb" stroke="#1d4e89"/>
+<text x="95.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Video input</text>
+<text x="95.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">file / webcam / RTSP</text>
+<line x1="170" y1="95.0" x2="190" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="192" y="60" width="150" height="70" rx="10" fill="#e1ecfb" stroke="#1d4e89"/>
+<text x="267.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Preprocess</text>
+<text x="267.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">resize, stride</text>
+<line x1="342" y1="95.0" x2="362" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="364" y="60" width="150" height="70" rx="10" fill="#fff3d6" stroke="#1d4e89"/>
+<text x="439.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Vehicle detection</text>
+<text x="439.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">YOLOv8n (CPU)</text>
+<line x1="514" y1="95.0" x2="534" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="536" y="60" width="150" height="70" rx="10" fill="#fff3d6" stroke="#1d4e89"/>
+<text x="611.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Tracking</text>
+<text x="611.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">ByteTrack / centroid</text>
+<line x1="686" y1="95.0" x2="706" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="708" y="60" width="150" height="70" rx="10" fill="#e1ecfb" stroke="#1d4e89"/>
+<text x="783.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Motion + density</text>
+<text x="783.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">speed, heading, count</text>
+<line x1="858" y1="95.0" x2="878" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="880" y="60" width="150" height="70" rx="10" fill="#e1ecfb" stroke="#1d4e89"/>
+<text x="955.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Anomaly rules</text>
+<text x="955.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">stopped / wrong-way / density</text>
+<line x1="1030" y1="95.0" x2="1050" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1052" y="60" width="150" height="70" rx="10" fill="#e1ecfb" stroke="#1d4e89"/>
+<text x="1127.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Local storage</text>
+<text x="1127.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">SQLite + snapshots</text>
+<line x1="1202" y1="95.0" x2="1222" y2="95.0" stroke="#1d4e89" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1224" y="60" width="150" height="70" rx="10" fill="#e1ecfb" stroke="#1d4e89"/>
+<text x="1299.0" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#0f2742">Dashboard alerts</text>
+<text x="1299.0" y="110" text-anchor="middle" font-size="11" fill="#33475f">Streamlit + optional MQTT</text>
+<text x="697.0" y="175" text-anchor="middle" font-size="12" fill="#7a4b00">Yellow = AI inference stages (skipped in simulated Demo mode, where a scripted scene feeds the rule engine instead). Events are candidates for human review.</text>
+</svg>
