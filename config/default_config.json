@@ -1,0 +1,53 @@
+{
+  "source": {
+    "type": "video_file",
+    "video_path": "",
+    "camera_index": 0,
+    "stream_url": ""
+  },
+  "model": {
+    "weights_path": "models/yolov8n.pt",
+    "confidence": 0.35,
+    "iou": 0.5,
+    "image_size": 640,
+    "device": "cpu",
+    "tracker": "bytetrack",
+    "max_frame_width": 960,
+    "frame_stride": 1
+  },
+  "rules": {
+    "stopped_enabled": true,
+    "stationary_seconds": 5.0,
+    "stationary_move_ratio": 0.25,
+    "wrong_way_enabled": true,
+    "expected_direction": "left_to_right",
+    "custom_angle_deg": 0.0,
+    "wrong_way_angle_deg": 120.0,
+    "wrong_way_window_s": 2.0,
+    "wrong_way_min_displacement_ratio": 0.08,
+    "wrong_way_sustained_s": 1.0,
+    "congestion_enabled": true,
+    "density_threshold": 12,
+    "congestion_sustained_s": 8.0,
+    "moderate_density_ratio": 0.5,
+    "cooldown_s": 30.0,
+    "track_timeout_s": 1.5
+  },
+  "storage": {
+    "db_path": "data/traffic.db",
+    "save_snapshots": true,
+    "snapshot_dir": "data/snapshots",
+    "upload_dir": "data/uploads",
+    "sample_interval_s": 1.0,
+    "max_upload_mb": 500
+  },
+  "mqtt": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 1883,
+    "topic": "traffic/edge/events",
+    "client_id": "edge-ai-traffic-01",
+    "simulate_if_unavailable": true,
+    "outbox_path": "data/mqtt_outbox.jsonl"
+  }
+}
